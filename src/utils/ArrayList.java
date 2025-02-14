@@ -1,6 +1,8 @@
 package utils;
 
-public class ArrayList<E> {
+import java.util.Arrays;
+
+public class ArrayList<E> implements List<E> {
     public static final int DEFAULT_CAPACITY = 10;
 
     private E[] data;
@@ -28,7 +30,7 @@ public class ArrayList<E> {
         checkCapacity(size + 1);
         data[size] = item;
         size++;
-        return orgSize == (size + 1);
+        return size == orgSize + 1;
     }
 
     public void add(int index, E item){
@@ -47,11 +49,13 @@ public class ArrayList<E> {
         }
         return orgSize < size;
     }
+
     private void checkIndex(int index){
         if(index >= size || index < 0){
             throw new IndexOutOfBoundsException("Index is out of bound: " + index);
         }
     }
+
     public void clear(){
         for(int index = 0; index < size; index++){
             data[index] = null;
@@ -70,9 +74,10 @@ public class ArrayList<E> {
     }
 
 
-    public void checkCapacity(int capacity){
-        if(capacity > data.length){
-            resize(capacity);
+    public void checkCapacity(int minCapacity){
+        if(minCapacity > data.length){
+            int newCapacity = Math.max(minCapacity, 2 * data.length + 1);
+            resize(newCapacity);
         }
     }
 
@@ -120,19 +125,17 @@ public class ArrayList<E> {
         return false;
     }
 
-    @SuppressWarnings("unchecked")
-    private void resize(int minCapacity){
-        if(minCapacity > data.length) {
-            int newCapacity = Math.max(minCapacity, 2 * data.length + 1);
+    private void resize(int capacity){
 
-            E[] copiedArray = ((E[]) new Object[newCapacity]);
+//            E[] copiedArray = ((E[]) new Object[capacity]);
+//
+//            for(int index = 0; index < data.length; index++){
+//                copiedArray[index] = data[index];
+//            }
+//
+//            data = copiedArray;
+        data = Arrays.copyOf(data, capacity);
 
-            for(int index = 0; index < data.length; index++){
-                copiedArray[index] = data[index];
-            }
-
-            data = copiedArray;
-        }
     }
 
     public E set(int index, E item){
@@ -164,7 +167,15 @@ public class ArrayList<E> {
     }
 
     public String toString(){
-        return "";
+        if(isEmpty()){
+            return "[]";
+        }else {
+            StringBuilder result = new StringBuilder("[" + data[0]);
+            for (int i = 1; i < size; i++) {
+                result.append(", ").append(data[i]);
+            }
+            return result.append("]").toString();
+        }
     }
 
 }

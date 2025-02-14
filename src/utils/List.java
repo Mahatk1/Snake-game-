@@ -1,35 +1,54 @@
 package utils;
 
+import java.util.NoSuchElementException;
+
 public interface List <E>{
-    public boolean add(E item);
-    public void add(int index, E item);
-    public boolean addAll(List<E> otherList);
+    boolean add(E item);
+    void    add(int index, E item);
+    boolean addAll(List<E> otherList);
+    void    clear();
+    boolean contains(E item);
+    E       get(int index);
+    int     indexOf(E item);
+    boolean isEmpty();
+    E       remove(int index);
+    boolean remove(E item);
+    boolean removeAll(List<E> otherList);
+    E       set(int index, E item);
+    int     size();
 
-    public void addFirst(E item);
-    public void clear();
-
-    public boolean contains(E item);
-
-    public E get(int index);
-
-    public E getFirst();
-
-    public E getLast();
 
 
-    public int indexOf(E item);
+    //FIXME: These are default methods
+    default void addFirst(E item){
+        add(0, item);
+    }
 
-    public boolean isEmpty();
+    default E getFirst() {
+        if(isEmpty()){
+            throw new NoSuchElementException();
+        }
+        return get(0);
+    }
 
-    public E remove(int index);
+    default E getLast() {
+        if(isEmpty()){
+            throw new NoSuchElementException();
+        }
+        return get(size() - 1);
+    }
 
-    public E removeFirst();
+    default E removeFirst() {
+        if(isEmpty()){
+            throw new NoSuchElementException();
+        }
+        return remove(0);
+    }
 
-    public E removeLast();
-
-    public boolean removeAll(List<E> otherList);
-
-    public E set(int index, E item);
-
-    public int size();
+    default E removeLast(){
+        if(isEmpty()){
+            throw new NoSuchElementException();
+        }
+        return remove(size() - 1);
+    }
 }
