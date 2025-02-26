@@ -21,6 +21,7 @@ public class ArrayList<E> implements List<E> {
     }
 
     public ArrayList(List<E> otherList){
+        this(DEFAULT_CAPACITY);
         checkCapacity(otherList.size());
         addAll(otherList);
     }
@@ -43,24 +44,23 @@ public class ArrayList<E> implements List<E> {
 
     public boolean addAll(List<E> otherList){
         int orgSize = size;
-        checkCapacity(data.length + otherList.size() + 1);
-        for(int index = size; index < data.length; index++){
-            add(otherList.get(index));
+        checkCapacity(size + otherList.size());
+
+        for (int i = 0; i < otherList.size(); i++) {
+            add(otherList.get(i));
         }
-        return orgSize < size;
+
+        return size > orgSize;
     }
 
     private void checkIndex(int index){
-        if(index >= size || index < 0){
-            throw new IndexOutOfBoundsException("Index is out of bound: " + index);
+        if (index < 0 || index > size) {
+            throw new IndexOutOfBoundsException("Index is out of bounds: " + index);
         }
     }
 
     public void clear(){
-        for(int index = 0; index < size; index++){
-            data[index] = null;
-
-        }
+        Arrays.fill(data, 0, size, null);
         size = 0;
     }
 
@@ -80,13 +80,25 @@ public class ArrayList<E> implements List<E> {
             resize(newCapacity);
         }
     }
-
+    @Override
     public boolean equals(Object obj){
-        return false;
+        if (this == obj) return true;
+        if (!(obj instanceof ArrayList<?> otherList)) return false;
+
+        if (this.size != otherList.size) return false;
+
+        for (int i = 0; i < size; i++) {
+            if (!this.data[i].equals(otherList.data[i])) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public E get(int index){
-        checkIndex(index);
+        if(index >= size){
+            throw new IndexOutOfBoundsException();
+        }
         return data[index];
     }
 
@@ -104,6 +116,9 @@ public class ArrayList<E> implements List<E> {
     }
 
     public E remove(int index){
+        if(index >= size){
+            throw new IndexOutOfBoundsException();
+        }
         checkIndex(index);
         E removedItem = data[index];
         data[index] = null;
@@ -113,29 +128,32 @@ public class ArrayList<E> implements List<E> {
     }
 
     public boolean remove(E item){
-        int index = indexOf(item);
-        checkIndex(index);
-        shiftLeft(index);
-        data[size - 1] = null;
-        size--;
-        return true;
+        for (int i = 0; i < size; i++) {
+            if (data[i].equals(item)) {
+                shiftLeft(i);
+                data[size - 1] = null;
+                size--;
+                return true;
+            }
+        }
+        return false;
     }
     public boolean removeAll(List<E> otherList){
-
-        return false;
+        int orgSize = size;
+        for (int i = 0; i < otherList.size(); i++) {
+            E itemToRemove = otherList.get(i);
+            for (int j = 0; j < size; j++) {
+                if (data[j].equals(itemToRemove)) {
+                    remove(j);
+                    j--;
+                }
+            }
+        }
+        return size < orgSize;
     }
 
     private void resize(int capacity){
-
-//            E[] copiedArray = ((E[]) new Object[capacity]);
-//
-//            for(int index = 0; index < data.length; index++){
-//                copiedArray[index] = data[index];
-//            }
-//
-//            data = copiedArray;
         data = Arrays.copyOf(data, capacity);
-
     }
 
     public E set(int index, E item){
@@ -152,14 +170,10 @@ public class ArrayList<E> implements List<E> {
     }
 
     private void shiftRight(int index){
-        E currentItem = data[index];
-        E nextItem = null;
 
-        for(int i = index; i < size - 1; i++){
-            nextItem = data[i + 1];
-            data[i + 1] = currentItem;
-            currentItem = nextItem;
-        }
+        for (int i = size; i > index; i--) {
+               data[i] = data[i - 1];
+            }
     }
 
     public int size(){
