@@ -1,9 +1,7 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/dq472HMP)
 # myapp
 Update All Code Submissions for Winter 2025 CSC-143 here.
 
 ## This is the repository for Winter 2025 GitHub Projects and Labs.
-This is your code repository for CSC 142 for Fall 2024.
 All code for the course should be submitted/updated in this repository.
 
 ## Class Organization
@@ -14,28 +12,20 @@ Components of a Class must be listed in the following order:
 * methods (alphabetical order) Note: overloaded methods (in order of increasing parameters in alphabetical order)
 * inner classes (alphabetical order)
 
-## Code Assessment
-Things that matter:
-* modular programming design and examples.testing
-* submitted on GitHub and organized in specified packages
-* limited comments, i.e. code must be readable and easy to understand without comments
-* code is without errors or warnings when instructor runs your application
-* solves the problem
 
-## Programming Skills Assessment includes the following:
-* APPROPRIATE    : does what the "client"/"client program" wants it to do.
-* CORRECT        : solve a problem as intended.
-* ECONOMICAL     : produced on time and under budget / fairly priced. For you, this boils down to being on time!
-* EFFICIENT      : doesn't take too long to run or take up too much memory or other resources when running.
-* MAINTAINABLE   : issues/bugs can be easily found, isolated and fixed.
-* PREDICTABLE    : behaves as expected (no surprises!)
-* RELIABLE       : doesn't crash.
-* REUSABLE       : components can be used unchanged in other programs/applications.
-* ROBUST         : handle errors or unsupported implementations through validation checks and logging alerts when running programs.
-* SCALABLE       : new features can be added without excessive changes to existing code or impacting its run time performance.
-* UNDERSTANDABLE : you can look at the source code and easily tell what it does.
+## Coding Style
+Here are some things to note to improve your chances of having code submissions of reasonable quality
+* braces should adhere to the default in IntelliJ, or the style in zyBooks
+* vertical and horizontal white spaces is required.
+* vertical white space between methods should be one or two spaces.
+* horizontal white space reading left to right should have at least one space between.
+* use descriptive identifiers that show the usage of the variable, method, reference etc.
+* use one-liners, if it leads to better readability and understanding of the implemented code.
+* use action words to define your operation functionality (what they actually do!)
+* use loops and/or methods to shorten lines of code that are repetitive.
 
-### Writing effective code
+
+## Writing effective code
 This assessment includes the following:
 * how well action words were used for the methods/functions, and to define their functionality(what they actually do)
 * how well you loops and/or methods were used to shorten lines of code that are repetitive.
@@ -46,3 +36,11 @@ This assessment includes the following:
     * is the code readable?
     * does it solve the problem in an efficient way?
 
+
+## Code Assessment
+Things that matter:
+* modular programming design and examples.testing
+* submitted on GitHub and organized in specified packages
+* limited comments, i.e. code must be readable and easy to understand without comments
+* code is without errors or warnings when instructor runs your application
+* solves the problem
