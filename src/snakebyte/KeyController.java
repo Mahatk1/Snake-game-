@@ -12,9 +12,6 @@ import javax.swing.Timer;
 
 /************************************************************************
  * Update this class to complete the snake game.
- * FIXME: update methods to allow use of food, and snake to be animated.
- *        This class uses functional methods for the timer and
- *        creating a new game.
  * CLASS DESCRIPTION
  * This class is the key event controller for the snake game.
  * Holds the keyboard control operations for game.
@@ -27,10 +24,10 @@ public class KeyController implements KeyListener{
     public JPanel   lowerPanel;
     private boolean gamePaused;
 
-    private final Food       food;
-    private final GamePanel  game;
-    private final Snake 	 snake;
-    private final Timer 	 timer;
+    private  final Food       food;
+    private final GamePanel   game;
+    private  final Snake 	  snake;
+    private final Timer 	  timer;
 
     public KeyController(GamePanel newGame) {
         gameButton  = new JButton("New Game");
@@ -51,26 +48,37 @@ public class KeyController implements KeyListener{
     }
 
     private void animate(ActionEvent event) {
-        //TODO: use "paint" method from GamePanel
+        if(gamePaused) return;
+        snake.move();
+        checkCollisions();
 
-        //TODO: use "checkCollisions" method to check if snake
-        //      collides with playing area boundaries
+        if(snake.hasSelfCollision()){
+            game.isOver = true;
+            game.repaint();
+            timer.stop();
+            return;
+        }
 
-        //TODO: check if game is over and display "game over" graphics
-        //      in playing area, otherwise check for food collisions
-        //      while snake is moving.
+        if (Math.abs(snake.getX() - food.getX()) < Snake.SQUARE &&
+                Math.abs(snake.getY() - food.getY()) < Snake.SQUARE) {
+            snake.grow();
+            food.setLocation();
+        }
+
+        game.repaint();
 
     }
 
     private void checkCollisions() {
         double xMax = GamePanel.WIDTH - 2 * Snake.SQUARE;
-        double yMax = GamePanel.WIDTH - 2 * Snake.SQUARE;
-
-        //TODO: check for snake collisions on game panel borders
-
-        //TODO:check if snake collides with itself.
-
-        //TODO: if game over stop timer
+        double yMax = GamePanel.HEIGHT - 2 * Snake.SQUARE;
+        double snakeX = snake.getX();
+        double snakeY = snake.getY();
+        if (snakeX < 0 || snakeX > xMax || snakeY < 0 || snakeY > yMax) {
+            System.out.println("Game Over: Snake hit the wall! (x=" + snakeX + ", y=" + snakeY + ")");
+            game.isOver = true;
+            timer.stop();
+        }
     }
 
     private void createNewGame(ActionEvent event) {
@@ -78,34 +86,61 @@ public class KeyController implements KeyListener{
     }
 
     private void detectKeyPress(int keyCode) {
-        //TODO: Use "switch expression" to create the actions for
-        //      snake movements UP, DOWN, LEFT, RIGHT, PAUSE
-        //      Snake cannot "run over" its body, this will end game.
+        if (gamePaused && keyCode != KeyEvent.VK_SPACE) return;
 
-            //TODO: Use SPACE key to pause snake game!
-            //TODO: stop timer if game paused, restart timer after pause.
+        switch (keyCode) {
+            case KeyEvent.VK_UP:
+                if (snake.direction != Direction.DOWN) snake.direction = Direction.UP;
+                break;
+            case KeyEvent.VK_DOWN:
+                if (snake.direction != Direction.UP) snake.direction = Direction.DOWN;
+                break;
+            case KeyEvent.VK_LEFT:
+                if (snake.direction != Direction.RIGHT) snake.direction = Direction.LEFT;
+                break;
+            case KeyEvent.VK_RIGHT:
+                if (snake.direction != Direction.LEFT) snake.direction = Direction.RIGHT;
+                break;
+            case KeyEvent.VK_SPACE:
+                gamePaused = !gamePaused;
+                if (gamePaused) {
+                    timer.stop();
+                    System.out.println("Game Paused.");
+                } else {
+                    timer.start();
+                    System.out.println("Game Resumed.");
+                }
+                break;
+        }
 
-        //TODO: repaint game
+        game.repaint();
     }
 
-    //TODO: snake starts/points to the LEFT, don't want to reverse back
-    //      unto itself, should only move UP, DOWN, RIGHT.
     private void detectStartKey(int keyCode){
 
         //TODO: repaint game
+        if (snake.isMoving) return;
+        if (keyCode == KeyEvent.VK_UP || keyCode == KeyEvent.VK_DOWN || keyCode == KeyEvent.VK_RIGHT) {
+            snake.isMoving = true;
+            detectKeyPress(keyCode);
+        }
+        game.repaint();
     }
 
 
     public void keyPressed(KeyEvent keyPressEvent) {
         int keyPress = keyPressEvent.getKeyCode();
-        //TODO: update key presses for starting game
-        //TODO: continuously check for keyboard press signals
+        if (!snake.isMoving) {
+            detectStartKey(keyPress);
+        } else {
+            detectKeyPress(keyPress);
+        }
     }
 
     //These key detection responses not used.
     public void keyReleased(KeyEvent keyReleaseEvent) {}
     public void keyTyped(KeyEvent keyTypedEvent) {}
-    
+
 
 
 }

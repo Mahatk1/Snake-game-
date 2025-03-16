@@ -8,8 +8,6 @@ import javax.swing.JPanel;
 
 /******************************************************************
  * This class is used in GitHub Snake Game Project.
- * FIXME: Update this class to display snake, food and game over
- *        Graphics.
  * CLASS DESCRIPTION
  * This class is used to display the food and snake graphics.
  * Most of the graphics operations such as draw, isOver,
@@ -38,6 +36,7 @@ public class GamePanel extends JPanel {
         isOver      = false;
         snake       = new Snake();
         food        = new Food(snake);
+        repaint();
     }
 
     public void draw(Graphics panelGraphics){

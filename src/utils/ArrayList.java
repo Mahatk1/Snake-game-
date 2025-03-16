@@ -34,14 +34,6 @@ public class ArrayList<E> implements List<E> {
         return size == orgSize + 1;
     }
 
-    public void add(int index, E item){
-        checkIndex(index);
-        checkCapacity(size + 1);
-        shiftRight(index);
-        data[index] = item;
-        size++;
-    }
-
     public boolean addAll(List<E> otherList){
         int orgSize = size;
         checkCapacity(size + otherList.size());
@@ -53,15 +45,24 @@ public class ArrayList<E> implements List<E> {
         return size > orgSize;
     }
 
-    private void checkIndex(int index){
-        if (index < 0 || index > size) {
-            throw new IndexOutOfBoundsException("Index is out of bounds: " + index);
-        }
+
+    public void add(int index, E item){
+        checkIndex(index);
+        checkCapacity(size + 1);
+        shiftRight(index);
+        data[index] = item;
+        size++;
     }
 
     public void clear(){
         Arrays.fill(data, 0, size, null);
         size = 0;
+    }
+
+    private void checkIndex(int index){
+        if (index < 0 || index > size) {
+            throw new IndexOutOfBoundsException("Index is out of bounds: " + index);
+        }
     }
 
     public boolean contains(E item){
@@ -102,6 +103,10 @@ public class ArrayList<E> implements List<E> {
         return data[index];
     }
 
+    public boolean isEmpty(){
+        return size == 0;
+    }
+
     public int indexOf(E item){
         for(int index = 0; index < size; index++){
             if(data[index].equals(item)){
@@ -109,10 +114,6 @@ public class ArrayList<E> implements List<E> {
             }
         }
         return -1;
-    }
-
-    public boolean isEmpty(){
-        return size == 0;
     }
 
     public E remove(int index){
@@ -156,11 +157,8 @@ public class ArrayList<E> implements List<E> {
         data = Arrays.copyOf(data, capacity);
     }
 
-    public E set(int index, E item){
-        checkIndex(index);
-        E replacedItem = data[index];
-        data[index] = item;
-        return replacedItem;
+    public int size(){
+        return size;
     }
 
     private void shiftLeft(int index){
@@ -172,12 +170,15 @@ public class ArrayList<E> implements List<E> {
     private void shiftRight(int index){
 
         for (int i = size; i > index; i--) {
-               data[i] = data[i - 1];
-            }
+            data[i] = data[i - 1];
+        }
     }
 
-    public int size(){
-        return size;
+    public E set(int index, E item){
+        checkIndex(index);
+        E replacedItem = data[index];
+        data[index] = item;
+        return replacedItem;
     }
 
     public String toString(){

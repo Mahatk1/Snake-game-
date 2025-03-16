@@ -9,7 +9,6 @@ import java.util.ArrayList;
 
 /******************************************************************
  * This class is used in your GitHub Snake Game Project.
- * FIXME: Update this class to create a snake object.
  * CLASS DESCRIPTION
  * This class uses an ArrayList to draw the snake body graphics
  * on the game panel.
@@ -39,63 +38,58 @@ public class Snake {
 
         // draw the snake body at given location
         for (Point point : snakeBody) {
-            //FIXME: Uncomment when Point methods implemented
-//            xLocation = point.getX();
-//            yLocation = point.getY();
-//            Rectangle2D body = new Rectangle2D.Double(xLocation, yLocation, SQUARE, SQUARE);
-//            pen.draw(body);
+            xLocation = point.getX();
+            yLocation = point.getY();
+            Rectangle2D body = new Rectangle2D.Double(xLocation, yLocation, SQUARE, SQUARE);
+            pen.draw(body);
         }
     }
 
 
-    //FIXME: return x location of snake on screen.
     public double getX() {
-        return 0;
+        return snakeBody.get(0).getX();
     }
 
-    //FIXME: return y location of snake on screen.
     public double getY() {
-        return 0;
+        return snakeBody.get(0).getY();
     }
 
-    //FIXME: updates if snake body has to get longer (grow).
     public void grow() {
-
+        Point tail = snakeBody.get(snakeBody.size() - 1);
+        snakeBody.add(new Point(tail.getX(), tail.getY()));;
     }
 
-    //FIXME: checks, if the snake body overlaps with another portion
-    //       of its' body, i.e., two body locations are in the same spot
-    //       returns true if it does.
     public boolean hasSelfCollision() {
         double x = getX();				// snake head location X
         double y = getY();				// snake head location Y
 
+        for(int i = 1; i < snakeBody.size(); i++){
+            if(snakeBody.get(i).getX() == x && snakeBody.get(i).getY() == y){
+                return true;
+            }
+        }
         return false;
     }
 
 
     private ArrayList<Point> make() {
+        ArrayList<Point> body = new ArrayList<>();
 
-        //FIXME: create an ArrayList of points to make the snake body
-
-        //FIXME: add starting point (front of snake) to the array list
-
-        //FIXME: add each additional point to create the snake body (use loop)
-
-        //FIXME: return the starting snake body
-        return null;
+        for(int i = 0; i < START_SIZE; i++){
+            body.add(new Point(START_X_LOCATION - (i * SQUARE), START_Y_LOCATION));
+        }
+        return body;
     }
 
 
     public void move() {
+        if (!isMoving) return;
 
-        //FIXME: update the condition for the snake to move.
-            //FIXME: update the head and tail location of snake body
+        double newX = getX() + direction.getX() * SQUARE;
+        double newY = getY() + direction.getY() * SQUARE;
 
-            //FIXME: new (x, y) location of head of snakeBody
-
-
-            //FIXME: update the snake body locations
+        snakeBody.add(0, new Point(newX, newY));
+        snakeBody.remove(snakeBody.size() - 1);
 
 
     }
