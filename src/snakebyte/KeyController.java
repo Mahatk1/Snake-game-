@@ -48,8 +48,11 @@ public class KeyController implements KeyListener{
     }
 
     private void animate(ActionEvent event) {
-        if(gamePaused) return;
+        if(gamePaused)
+            return;
+
         snake.move();
+        food.checkSnakeCollision();
         checkCollisions();
 
         if(snake.hasSelfCollision()){
@@ -74,11 +77,15 @@ public class KeyController implements KeyListener{
         double yMax = GamePanel.HEIGHT - 2 * Snake.SQUARE;
         double snakeX = snake.getX();
         double snakeY = snake.getY();
+
         if (snakeX < 0 || snakeX > xMax || snakeY < 0 || snakeY > yMax) {
             System.out.println("Game Over: Snake hit the wall! (x=" + snakeX + ", y=" + snakeY + ")");
             game.isOver = true;
             timer.stop();
         }
+
+
+
     }
 
     private void createNewGame(ActionEvent event) {
@@ -89,28 +96,43 @@ public class KeyController implements KeyListener{
         if (gamePaused && keyCode != KeyEvent.VK_SPACE) return;
 
         switch (keyCode) {
-            case KeyEvent.VK_UP:
-                if (snake.direction != Direction.DOWN) snake.direction = Direction.UP;
-                break;
-            case KeyEvent.VK_DOWN:
-                if (snake.direction != Direction.UP) snake.direction = Direction.DOWN;
-                break;
-            case KeyEvent.VK_LEFT:
-                if (snake.direction != Direction.RIGHT) snake.direction = Direction.LEFT;
-                break;
-            case KeyEvent.VK_RIGHT:
-                if (snake.direction != Direction.LEFT) snake.direction = Direction.RIGHT;
-                break;
-            case KeyEvent.VK_SPACE:
-                gamePaused = !gamePaused;
-                if (gamePaused) {
-                    timer.stop();
-                    System.out.println("Game Paused.");
-                } else {
-                    timer.start();
-                    System.out.println("Game Resumed.");
-                }
-                break;
+            case KeyEvent.VK_UP -> {
+                                        if (snake.direction != Direction.DOWN){
+                                            snake.direction = Direction.UP;
+                                        }
+                                    }
+
+            case KeyEvent.VK_DOWN-> {
+                                            if (snake.direction != Direction.UP) {
+                                                snake.direction = Direction.DOWN;
+                                            }
+                                     }
+
+            case KeyEvent.VK_LEFT-> {
+
+                                        if (snake.direction != Direction.RIGHT) {
+                                            snake.direction = Direction.LEFT;
+                                        }
+                                    }
+
+            case KeyEvent.VK_RIGHT-> {
+
+                                        if (snake.direction != Direction.LEFT){
+                                            snake.direction = Direction.RIGHT;
+                                        }
+                                    }
+
+            case KeyEvent.VK_SPACE-> {
+                                        gamePaused = !gamePaused;
+
+                                        if (gamePaused) {
+                                            timer.stop();
+                                            System.out.println("Game Paused.");
+                                        } else {
+                                            timer.start();
+                                            System.out.println("Game Resumed.");
+                                        }
+                                    }
         }
 
         game.repaint();

@@ -1,7 +1,5 @@
 package snakebyte;
 
-import examples.graphics.ball.Controller;
-
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -78,4 +76,5 @@ public class Food {
     public double getY() {
         return y;
     }
+
 }
