@@ -46,8 +46,9 @@ public class GamePanel extends JPanel {
         panelGraphics.setColor(scoreColor);
         panelGraphics.setFont( new Font("Helvetica", Font.BOLD, 20) );
         panelGraphics.drawString("Score : " + food.getScore() , WIDTH / 20, HEIGHT / 20);
-        snake.draw(panelGraphics);
         food.draw(panelGraphics);
+        snake.draw(panelGraphics);
+
     }
 
     private void printGameOver(Graphics panelGraphics){

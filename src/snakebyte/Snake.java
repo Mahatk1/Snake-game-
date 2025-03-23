@@ -47,29 +47,35 @@ public class Snake {
 
 
     public double getX() {
-        return snakeBody.getFirst().getX();
+        return snakeBody.get(0).getX();
     }
 
     public double getY() {
-        return snakeBody.getFirst().getY();
+        return snakeBody.get(0).getY();
     }
 
     public void grow() {
-        Point tail = snakeBody.getLast();
+        Point tail = snakeBody.get(snakeBody.size()-1);
         snakeBody.add(new Point(tail.getX(), tail.getY()));;
     }
 
     public boolean hasSelfCollision() {
-        double x = getX();				// snake head location X
-        double y = getY();				// snake head location Y
+        double headX = getX();
+        double headY = getY();
 
-        for(int i = 1; i < snakeBody.size(); i++){
-            if(snakeBody.get(i).getX() == x && snakeBody.get(i).getY() == y){
+        for (int i = 1; i < snakeBody.size(); i++) {
+            double bodyX = snakeBody.get(i).getX();
+            double bodyY = snakeBody.get(i).getY();
+
+
+            if (headX < bodyX + SQUARE && headX + SQUARE > bodyX &&
+                    headY < bodyY + SQUARE && headY + SQUARE > bodyY) {
                 return true;
             }
         }
         return false;
     }
+
 
 
     private ArrayList<Point> make() {
@@ -88,8 +94,8 @@ public class Snake {
         double newX = getX() + direction.getX() * SQUARE;
         double newY = getY() + direction.getY() * SQUARE;
 
-        snakeBody.addFirst(new Point(newX, newY));
-        snakeBody.removeLast();
+        snakeBody.add(0, new Point(newX, newY));
+        snakeBody.remove(snakeBody.size()-1);
 
 
     }

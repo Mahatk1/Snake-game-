@@ -35,14 +35,19 @@ public class Food {
     }
 
     public void checkSnakeCollision() {
-        double snakeHeadX = snake.getX() + Snake.SQUARE / 2.0;
-        double snakeHeadY = snake.getY() + Snake.SQUARE / 2.0;
-        if (Math.abs(snakeHeadX - x) < SIZE && Math.abs(snakeHeadY - y) < SIZE) {
+        double snakeHeadX = snake.getX();
+        double snakeHeadY = snake.getY();
+
+
+        if (snakeHeadX < x + SIZE && snakeHeadX + Snake.SQUARE > x &&
+                snakeHeadY < y + SIZE && snakeHeadY + Snake.SQUARE > y) {
+
             setLocation();
             score++;
             snake.grow();
         }
     }
+
 
 
     public void draw(Graphics foodGraphics) {
@@ -60,14 +65,25 @@ public class Food {
     }
 
     public void setLocation() {
+        // Ensure the food's position is within valid bounds
         x = Math.floor(Math.random() * ((double) GamePanel.WIDTH / Snake.SQUARE)) * Snake.SQUARE;
         y = Math.floor(Math.random() * ((double) GamePanel.HEIGHT / Snake.SQUARE)) * Snake.SQUARE;
-        if (x > GamePanel.WIDTH - Snake.SQUARE) x = GamePanel.WIDTH - 2 * Snake.SQUARE;
-        if (y > GamePanel.HEIGHT - Snake.SQUARE) y = GamePanel.HEIGHT - 2 * Snake.SQUARE;
-        if (x < 0) x = 0;
-        if (y < 0) y = 0;
 
+        if (x >= GamePanel.WIDTH - Snake.SQUARE) {
+            x = GamePanel.WIDTH - Snake.SQUARE;
+        }
+        if (y >= GamePanel.HEIGHT - Snake.SQUARE) {
+            y = GamePanel.HEIGHT - Snake.SQUARE;
+        }
+
+        if (x < 0){
+            x = 0;
+        }
+        if (y < 0){
+            y = 0;
+        }
     }
+
 
     public double getX() {
         return x;
