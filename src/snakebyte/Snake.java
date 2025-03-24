@@ -47,15 +47,15 @@ public class Snake {
 
 
     public double getX() {
-        return snakeBody.get(0).getX();
+        return snakeBody.getFirst().getX();
     }
 
     public double getY() {
-        return snakeBody.get(0).getY();
+        return snakeBody.getFirst().getY();
     }
 
     public void grow() {
-        Point tail = snakeBody.get(snakeBody.size()-1);
+        Point tail = snakeBody.getLast();
         snakeBody.add(new Point(tail.getX(), tail.getY()));;
     }
 
@@ -89,13 +89,17 @@ public class Snake {
 
 
     public void move() {
-        if (!isMoving) return;
+        if (!isMoving)
+            return;
 
         double newX = getX() + direction.getX() * SQUARE;
         double newY = getY() + direction.getY() * SQUARE;
 
-        snakeBody.add(0, new Point(newX, newY));
-        snakeBody.remove(snakeBody.size()-1);
+        //TODO: Instructor Notes
+        //      Like the insert at front add(0, new Point(newX, newY))
+        //      and remove last remove(snakeBody.size() - 1) to keep updating snake movement
+        snakeBody.addFirst(new Point(newX, newY));
+        snakeBody.removeLast();
 
 
     }
